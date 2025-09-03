@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Disable Zoom Example</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin: 20px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        h2 {
+            color: #3498db;
+            margin: 25px 0 15px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 8px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        .warning {
+            background-color: #fff4e6;
+            border-left: 4px solid #ffa94d;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .code-block {
+            background-color: #2d3a4b;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+        }
+        
+        .method {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>How to Disable Zoom on Your Website</h1>
+        
+        <div class="warning">
+            <strong>Accessibility Warning:</strong> Disabling zoom functionality can make your website difficult to use for people with visual impairments. Consider implementing this only if absolutely necessary and provide alternative accessibility options.
+        </div>
+        
+        <div class="method">
+            <h2>Method 1: Using the Viewport Meta Tag</h2>
+            <p>The most common approach is to use the viewport meta tag in your HTML head section:</p>
+            <div class="code-block">
+                &lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;
+            </div>
+            <p>This prevents users from zooming in or out on your webpage.</p>
+        </div>
+        
+        <div class="method">
+            <h2>Method 2: Using JavaScript (Additional Prevention)</h2>
+            <p>You can also use JavaScript to prevent certain zoom gestures:</p>
+            <div class="code-block">
+                document.addEventListener('touchstart', function(event) {
+                    if (event.touches.length > 1) {
+                        event.preventDefault();
+                    }
+                }, { passive: false });
+                
+                var lastTouchEnd = 0;
+                document.addEventListener('touchend', function(event) {
+                    var now = (new Date()).getTime();
+                    if (now - lastTouchEnd <= 300) {
+                        event.preventDefault();
+                    }
+                    lastTouchEnd = now;
+                }, false);
+            </div>
+            <p>This prevents pinch-to-zoom and double-tap zoom gestures.</p>
+        </div>
+        
+        <div class="method">
+            <h2>Method 3: Using CSS</h2>
+            <p>You can use CSS to disable zoom on specific elements:</p>
+            <div class="code-block">
+                /* Disable zoom on all content */
+                body {
+                    touch-action: manipulation;
+                }
+            </div>
+            <p>The <code>touch-action: manipulation</code> property prevents double-tap zooming.</p>
+        </div>
+        
+        <h2>Important Considerations</h2>
+        <ul>
+            <li>Disabling zoom may violate web accessibility guidelines (WCAG)</li>
+            <li>Some jurisdictions may have laws requiring accessible websites</li>
+            <li>Consider providing a way for users to enable zoom if needed</li>
+            <li>Test your website thoroughly on different devices and browsers</li>
+        </ul>
+        
+        <p>If you must disable zoom, consider increasing the base font size and ensuring all interactive elements are large enough to be easily tapped.</p>
+        
+        <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag" class="btn" target="_blank">Learn More About Viewport</a>
+    </div>
+    
+    <script>
+        // JavaScript implementation to prevent zoom
+        document.addEventListener('touchstart', function(event) {
+            if (event.touches.length > 1) {
+                event.preventDefault();
+            }
+        }, { passive: false });
+        
+        var lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            var now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+        
+        document.addEventListener('gesturestart', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>

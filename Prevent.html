@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protected Content Example</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #6dd5fa;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin: 25px 0 15px;
+            color: #6dd5fa;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+        
+        .features {
+            margin-top: 30px;
+        }
+        
+        .feature-list {
+            list-style-type: none;
+            margin-left: 20px;
+        }
+        
+        .feature-list li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #6dd5fa;
+            font-weight: bold;
+        }
+        
+        .warning {
+            background: rgba(255, 100, 100, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #ff6464;
+        }
+        
+        .code-protection {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Content Protection Demo</h1>
+        <p>This page demonstrates techniques to protect your website's source code</p>
+    </header>
+    
+    <div class="container">
+        <h2>Why Protect Your Source Code?</h2>
+        <p>While it's impossible to completely prevent users from accessing your source code on the web, you can make it more difficult for casual users to view or copy your code.</p>
+        
+        <div class="warning">
+            <p><strong>Note:</strong> These techniques are not foolproof. Determined users can always find ways to access your code. Use these methods to discourage casual copying, not for security-sensitive content.</p>
+        </div>
+        
+        <div class="content">
+            <div class="card">
+                <h2>Client-Side Protection</h2>
+                <p>JavaScript techniques to deter users from accessing source code:</p>
+                <ul class="feature-list">
+                    <li>Disable right-click context menu</li>
+                    <li>Block keyboard shortcuts (Ctrl+U, F12)</li>
+                    <li>Prevent text selection</li>
+                    <li>Detect developer tools opening</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2>Server-Side Protection</h2>
+                <p>More effective techniques that require server configuration:</p>
+                <ul class="feature-list">
+                    <li>Code obfuscation and minification</li>
+                    <li>Server-side rendering</li>
+                    <li>Legal protection (copyright notices)</li>
+                    <li>Watermarking content</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="code-protection">
+            <h2>Implementation Example</h2>
+            <p>This page includes JavaScript that:</p>
+            <ul class="feature-list">
+                <li>Blocks right-click context menu</li>
+                <li>Prevents access to view source via Ctrl+U</li>
+                <li>Detects F12 (developer tools) usage</li>
+                <li>Shows a warning when protection is triggered</li>
+            </ul>
+        </div>
+    </div>
+    
+    <footer>
+        <p>This is a demonstration only. Complete source code protection is not possible on the web.</p>
+        <p>© 2023 Content Protection Example</p>
+    </footer>
+
+    <script>
+        // Disable right-click context menu
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            showWarning('Right-click is disabled on this page.');
+        });
+        
+        // Disable specific keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Disable Ctrl+U (View Source)
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+                showWarning('View source functionality is disabled.');
+                return false;
+            }
+            
+            // Disable F12 (Developer Tools)
+            if (e.key === 'F12') {
+                e.preventDefault();
+                showWarning('Developer tools are disabled on this page.');
+                return false;
+            }
+            
+            // Disable Ctrl+Shift+I (Developer Tools)
+            if (e.ctrlKey && e.shiftKey && e.key === 'I') {
+                e.preventDefault();
+                showWarning('Developer tools are disabled on this page.');
+                return false;
+            }
+            
+            // Disable Ctrl+Shift+C (Inspect Element)
+            if (e.ctrlKey && e.shiftKey && e.key === 'C') {
+                e.preventDefault();
+                showWarning('Inspect element functionality is disabled.');
+                return false;
+            }
+            
+            // Disable Ctrl+Shift+J (JavaScript Console)
+            if (e.ctrlKey && e.shiftKey && e.key === 'J') {
+                e.preventDefault();
+                showWarning('JavaScript console is disabled on this page.');
+                return false;
+            }
+        });
+        
+        // Attempt to detect developer tools opening
+        let devToolsOpen = false;
+        
+        setInterval(function() {
+            const widthThreshold = window.outerWidth - window.innerWidth > 160;
+            const heightThreshold = window.outerHeight - window.innerHeight > 160;
+            
+            if (!devToolsOpen && (widthThreshold || heightThreshold)) {
+                devToolsOpen = true;
+                showWarning('Developer tools detection triggered. Please close developer tools to continue.');
+            }
+        }, 1000);
+        
+        // Show warning message
+        function showWarning(message) {
+            // Remove existing warning if present
+            const existingWarning = document.getElementById('protection-warning');
+            if (existingWarning) {
+                existingWarning.remove();
+            }
+            
+            // Create warning element
+            const warning = document.createElement('div');
+            warning.id = 'protection-warning';
+            warning.style.position = 'fixed';
+            warning.style.top = '20px';
+            warning.style.left = '50%';
+            warning.style.transform = 'translateX(-50%)';
+            warning.style.backgroundColor = '#ff4757';
+            warning.style.color = 'white';
+            warning.style.padding = '15px 20px';
+            warning.style.borderRadius = '5px';
+            warning.style.zIndex = '10000';
+            warning.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.3)';
+            warning.style.maxWidth = '80%';
+            warning.style.textAlign = 'center';
+            warning.style.fontWeight = 'bold';
+            warning.textContent = message;
+            
+            document.body.appendChild(warning);
+            
+            // Remove warning after 3 seconds
+            setTimeout(function() {
+                if (document.body.contains(warning)) {
+                    warning.style.opacity = '0';
+                    warning.style.transition = 'opacity 0.5s ease';
+                    setTimeout(() => warning.remove(), 500);
+                }
+            }, 3000);
+        }
+        
+        // Additional protection: disable text selection
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+        });
+        
+        // Disable dragging of images
+        document.addEventListener('dragstart', function(e) {
+            if (e.target.tagName === 'IMG') {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
